@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Zone | Jclark Santarin</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <div class="scattered-code">&lt;head&gt;</div>
+    <div class="scattered-code">let me = "IT";</div>
+    <div class="scattered-code">new Student()</div>
+    <div class="scattered-code">age: 19</div>
+    <div class="scattered-code">// game.js</div>
+    <div class="scattered-code">document.write("PLAY!")</div>
+
+    <div class="binary-corner top-left">01001001 01010100</div>
+    <div class="binary-corner bottom-right">01001110 01010101</div>
+    <div class="tech-node"></div>
+    <div class="tech-node"></div>
+    <div class="tech-node"></div>
+    <div class="tech-node"></div>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Personal Website</div>
+            <div class="toggle-btn" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="game.html" class="active">Game</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-card">
+            <h1><span>Game</span> Zone</h1>
+
+            <!-- 🎯 GAME SELECTION -->
+            <div class="game-select">
+                <div class="game-card-select" onclick="showGame('tower')">
+                    <h3>⚔️ Futuristic Defense</h3>
+                    <p>Stop enemies from reaching your tower!</p>
+                </div>
+                <div class="game-card-select" onclick="showGame('click')">
+                    <h3>⚡ Neon Click Rush</h3>
+                    <p>Click glowing targets fast before time runs out!</p>
+                </div>
+                <div class="game-card-select" onclick="showGame('reaction')">
+                    <h3>🎯 Neon Reaction Tap</h3>
+                    <p>Click ONLY when the light turns GREEN!</p>
+                </div>
+            </div>
+
+            <!-- ⚔️ TOWER DEFENSE GAME -->
+            <div class="game-panel" id="towerGame" style="display:none;">
+                <button class="back-btn" onclick="backToSelect()">← Back</button>
+                <h2>Futuristic Tower Defense</h2>
+                <div class="game-stats">
+                    <div class="stat-box">
+                        ⚔️ TOWER HP
+                        <div class="hp-bar">
+                            <div class="hp-fill" id="hpFill"></div>
+                        </div>
+                        <span id="hpText">100 / 100</span>
+                    </div>
+                    <div class="stat-box">
+                        🏆 SCORE
+                        <span id="score">0</span>
+                    </div>
+                    <div class="stat-box">
+                        📡 WAVE
+                        <span id="wave">1</span>
+                    </div>
+                </div>
+                <div class="battle-arena" id="arena">
+                    <div class="tower">🏰</div>
+                </div>
+                <button class="start-btn" id="startBtn" onclick="startTower()">⚡ START DEFENSE</button>
+                <button class="restart-btn" id="restartBtn" style="display:none;" onclick="resetTower()">🔄 RESTART</button>
+            </div>
+
+            <!-- ⚡ NEON CLICK RUSH GAME -->
+            <div class="game-panel" id="clickGame" style="display:none;">
+                <button class="back-btn" onclick="backToSelect()">← Back</button>
+                <h2>Neon Click Rush</h2>
+                <div class="game-stats">
+                    <div class="stat-box">
+                        🏆 SCORE
+                        <span id="clickScore">0</span>
+                    </div>
+                    <div class="stat-box">
+                        ⏱️ TIME
+                        <span id="clickTimer">20</span>s
+                    </div>
+                </div>
+                <div class="rush-arena" id="rushArena"></div>
+                <button class="start-btn" id="rushStartBtn" onclick="startRush()">🎯 START RUSH</button>
+                <button class="restart-btn" id="rushRestartBtn" style="display:none;" onclick="resetRush()">🔄 RESTART</button>
+            </div>
+
+            <!-- 🎯 NEON REACTION TAP GAME -->
+            <div class="game-panel" id="reactionGame" style="display:none;">
+                <button class="back-btn" onclick="backToSelect()">← Back</button>
+                <h2>Neon Reaction Tap</h2>
+                <div class="game-stats">
+                    <div class="stat-box">
+                        ✅ CORRECT
+                        <span id="okCount">0</span>
+                    </div>
+                    <div class="stat-box">
+                        ❌ WRONG
+                        <span id="badCount">0</span>
+                    </div>
+                    <div class="stat-box">
+                        📊 ROUND
+                        <span id="roundNum">1</span>/10
+                    </div>
+                </div>
+                <div class="reaction-area" id="reactionArea">
+                    <div class="reaction-light" id="reactLight">WAIT...</div>
+                </div>
+                <button class="start-btn" id="reactStartBtn" onclick="startReaction()">🚀 START TEST</button>
+                <button class="restart-btn" id="reactRestartBtn" style="display:none;" onclick="resetReaction()">🔄 RETRY</button>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Jclark Laurence P. Santarin | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // === GAME SELECTION ===
+        function showGame(name) {
+            document.querySelector('.game-select').style.display = 'none';
+            document.getElementById('towerGame').style.display = 'none';
+            document.getElementById('clickGame').style.display = 'none';
+            document.getElementById('reactionGame').style.display = 'none';
+            document.getElementById(name+'Game').style.display = 'block';
+        }
+        function backToSelect() {
+            document.querySelector('.game-select').style.display = 'flex';
+            document.getElementById('towerGame').style.display = 'none';
+            document.getElementById('clickGame').style.display = 'none';
+            document.getElementById('reactionGame').style.display = 'none';
+        }
+
+        // === TOWER DEFENSE LOGIC ===
+        let hp = 100, maxHp = 100, score = 0, wave = 1, gameRunning = false, spawnInterval;
+        function updateUI() {
+            document.getElementById('hpFill').style.width = `${(hp/maxHp)*100}%`;
+            document.getElementById('hpText').textContent = `${hp} / ${maxHp}`;
+            document.getElementById('score').textContent = score;
+            document.getElementById('wave').textContent = wave;
+        }
+        function startTower() {
+            hp = 100; score = 0; wave = 1; gameRunning = true; updateUI();
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('restartBtn').style.display = 'block';
+            document.getElementById('arena').innerHTML = `<div class="tower">🏰</div>`;
+            spawnEnemy();
+            spawnInterval = setInterval(spawnEnemy, 1300 - (wave * 90));
+        }
+        function resetTower() { clearInterval(spawnInterval); gameRunning = false; startTower(); }
+        function spawnEnemy() {
+            if (!gameRunning) return;
+            const arena = document.getElementById('arena');
+            const enemy = document.createElement('div'); enemy.className='enemy'; enemy.innerHTML='👾';
+            enemy.style.right='-70px'; enemy.speed=1.2+(wave*0.35); enemy.onclick=()=>hitEnemy(enemy);
+            arena.appendChild(enemy);
+            const move = setInterval(()=>{
+                if(!gameRunning||!enemy.parentElement){clearInterval(move);return;}
+                let pos=parseFloat(enemy.style.right); pos+=enemy.speed; enemy.style.right=pos+'px';
+                if(pos>300){clearInterval(move);hp-=12;enemy.remove();updateUI();if(hp<=0)gameOver();}
+            },30);
+        }
+        function hitEnemy(enemy){
+            if(!gameRunning)return; score+=15; enemy.classList.add('hit');
+            setTimeout(()=>{enemy.remove();updateUI();if(score>0&&score%75===0)waveUp();},120);
+        }
+        function waveUp(){wave++;clearInterval(spawnInterval);spawnInterval=setInterval(spawnEnemy,Math.max(350,1300-(wave*110)));updateUI();}
+        function gameOver(){clearInterval(spawnInterval);gameRunning=false;alert(`💀 MISSION FAILED!\nScore: ${score}\nWaves: ${wave}`);}
+
+        // === NEON CLICK RUSH LOGIC ===
+        let clickScore=0, clickTime=20, rushRun=false, rushTimer;
+        function startRush(){
+            clickScore=0; clickTime=20; rushRun=true;
+            document.getElementById('clickScore').textContent=clickScore;
+            document.getElementById('clickTimer').textContent=clickTime;
+            document.getElementById('rushStartBtn').style.display='none';
+            document.getElementById('rushRestartBtn').style.display='block';
+            document.getElementById('rushArena').innerHTML='';
+            clearInterval(rushTimer);
+            rushTimer=setInterval(()=>{
+                clickTime--; document.getElementById('clickTimer').textContent=clickTime;
+                if(clickTime<=0){clearInterval(rushTimer);rushRun=false;alert(`⏱️ TIME UP!\nFinal Score: ${clickScore}`);}
+            },1000);
+            spawnTarget();
+        }
+        function resetRush(){clearInterval(rushTimer);rushRun=false;startRush();}
+        function spawnTarget(){
+            if(!rushRun)return;
+            const arena=document.getElementById('rushArena'); arena.innerHTML='';
+            const target=document.createElement('div'); target.className='neon-target';
+            target.style.left=Math.random()*(arena.offsetWidth-60)+'px';
+            target.style.top=Math.random()*(arena.offsetHeight-60)+'px';
+            target.onclick=()=>{clickScore++;document.getElementById('clickScore').textContent=clickScore;target.remove();setTimeout(spawnTarget,350);};
+            arena.appendChild(target);
+        }
+
+        // === NEON REACTION TAP LOGIC ===
+        let ok=0, bad=0, round=1, totalRounds=10, reactRun=false, reactTimeout;
+        const light = document.getElementById('reactLight');
+        function startReaction(){
+            ok=0; bad=0; round=1; reactRun=true; updateReactUI();
+            document.getElementById('reactStartBtn').style.display='none';
+            document.getElementById('reactRestartBtn').style.display='block';
+            nextRound();
+        }
+        function resetReaction(){clearTimeout(reactTimeout);reactRun=false;startReaction();}
+        function updateReactUI(){
+            document.getElementById('okCount').textContent=ok;
+            document.getElementById('badCount').textContent=bad;
+            document.getElementById('roundNum').textContent=round;
+        }
+        function nextRound(){
+            if(!reactRun||round>totalRounds){
+                reactRun=false;
+                alert(`🎯 TEST COMPLETE!\n✅ Correct: ${ok}\n❌ Wrong: ${bad}`);
+                return;
+            }
+            light.className='reaction-light wait'; light.textContent='WAIT...';
+            let waitTime = 800 + Math.random()*2000;
+            reactTimeout = setTimeout(()=>{
+                if(!reactRun)return;
+                light.className='reaction-light go'; light.textContent='TAP!';
+                let canTap = true;
+                const tapNow = ()=>{
+                    if(!canTap)return; canTap=false;
+                    if(light.classList.contains('go')){ ok++; round++; updateReactUI(); }
+                    else { bad++; round++; updateReactUI(); }
+                    light.removeEventListener('click', tapNow);
+                    setTimeout(nextRound, 600);
+                };
+                light.addEventListener('click', tapNow);
+                setTimeout(()=>{ if(canTap){ canTap=false; bad++; round++; updateReactUI(); light.removeEventListener('click', tapNow); setTimeout(nextRound,600); } }, 1200);
+            }, waitTime);
+        }
+        light.addEventListener('click', ()=>{
+            if(light.classList.contains('wait')&&reactRun){
+                clearTimeout(reactTimeout); bad++; round++; updateReactUI(); setTimeout(nextRound,600);
+            }
+        });
+    </script>
+
+    <div class="flying-code-container">
+        <div class="flying-code">sudo apt update</div>
+        <div class="flying-code">const hack = true;</div>
+        <div class="flying-code">01001001 01010100</div>
+        <div class="flying-code">system.connect();</div>
+        <div class="flying-code">encrypt(data);</div>
+        <div class="flying-code">while(running) {}</div>
+        <div class="flying-code">// loading...</div>
+        <div class="flying-code">access.granted;</div>
+        <div class="flying-code">byte.stream++;</div>
+        <div class="flying-code">execute.run();</div>
+    </div>
+
+</body>
+</html>
